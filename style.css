@@ -1,0 +1,25 @@
+/* Basic style for CASFLOW SP DEPOK */
+:root {
+  --primary: #1976d2;
+  --secondary: #90caf9;
+  --bg: #ffffff;
+  --text: #000000;
+}
+
+body { margin:0; font-family: Arial,sans-serif; background:var(--bg); color:var(--text); }
+#app { display:flex; height:100vh; }
+#sidebar { width:250px; background:var(--primary); color:white; padding:20px; box-sizing:border-box; }
+#sidebar ul { list-style:none; padding:0; }
+#sidebar li { margin:15px 0; cursor:pointer; }
+#sidebar button { margin-top:20px; padding:10px; cursor:pointer; }
+#mainContent { flex:1; padding:20px; overflow-y:auto; }
+.page { display:none; }
+footer { position:fixed; bottom:0; width:100%; text-align:center; background:#e0f2ff; color:#1976d2; padding:10px 0; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { padding:10px; border:1px solid #ccc; text-align:left; }
+button { cursor:pointer; background:var(--primary); color:white; border:none; padding:8px 12px; border-radius:4px; }
+input, select { margin:5px 0; padding:8px; width:100%; box-sizing:border-box; }
+#splash { position:fixed; top:0; left:0; width:100%; height:100%; background: linear-gradient(135deg, #e0f2ff, #ffffff); display:flex; justify-content:center; align-items:center; flex-direction:column; z-index:9999; }
+#splashLogo span { font-size:80px; animation: bounce 2s infinite; }
+#splashLogo h1 { color:#1976d2; font-size:2.5rem; margin-top:10px; }
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }

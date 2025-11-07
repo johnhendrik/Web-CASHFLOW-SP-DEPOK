@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASFLOW SP DEPOK</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div id="splashLogo">
+    <span>💵</span>
+    <h1>CASHFLOW SP DEPOK</h1>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <h2>CASFLOW SP DEPOK</h2>
+    <ul>
+      <li data-page="dashboard">🏠 Dashboard</li>
+      <li data-page="transactions">💰 Transaksi</li>
+      <li data-page="history">🕓 History Log</li>
+      <li data-page="report">📊 Laporan</li>
+      <li data-page="manageAccount" id="manageAccountMenu" style="display:none;">👤 Manage Account</li>
+      <li id="logoutBtn">🚪 Logout</li>
+    </ul>
+    <button id="modeSwitch">🌙/☀️</button>
+  </aside>
+
+  <!-- Main content -->
+  <main id="mainContent">
+    <!-- Login/Register Page -->
+    <div id="authPage" class="page">
+      <h2>Login / Register</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p>Belum punya akun? <button id="showRegister">Daftar Admin</button></p>
+
+      <form id="registerForm" style="display:none;">
+        <input type="text" id="regUsername" placeholder="Username" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <button type="submit">Register</button>
+      </form>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+      <h2>Dashboard</h2>
+      <div id="saldoContainer">
+        <h3>Total Saldo: Rp <span id="totalSaldo">0</span></h3>
+        <canvas id="saldoChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Transactions Page -->
+    <div id="transactions" class="page">
+      <h2>Transaksi</h2>
+      <form id="transactionForm">
+        <input type="date" id="tglTransaksi" required>
+        <select id="tipeTransaksi" required>
+          <option value="masuk">Masuk</option>
+          <option value="keluar">Keluar</option>
+        </select>
+        <input type="text" id="keterangan" placeholder="Keterangan" required>
+        <input type="number" step="0.01" id="jumlah" placeholder="Jumlah (Rp)" required>
+        <button type="submit">Tambah / Edit</button>
+      </form>
+      <button id="exportBtn">Export Excel/GSheet</button>
+      <table id="transactionTable">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Tipe</th>
+            <th>Keterangan</th>
+            <th>Jumlah</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- History Page -->
+    <div id="history" class="page">
+      <h2>History Log</h2>
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Tanggal & Jam</th>
+            <th>Admin</th>
+            <th>Aksi</th>
+            <th>Detail</th>
+            <th>Undo</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Report Page -->
+    <div id="report" class="page">
+      <h2>Laporan</h2>
+      <canvas id="reportChart"></canvas>
+    </div>
+
+    <!-- Manage Account Page -->
+    <div id="manageAccount" class="page">
+      <h2>Manage Account & Transaksi</h2>
+      <h3>Admin Terdaftar</h3>
+      <table id="adminTable">
+        <thead>
+          <tr><th>Username</th><th>Role</th><th>Aksi</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      
+      <h3>Semua Transaksi</h3>
+      <table id="allTransactionTable">
+        <thead>
+          <tr>
+            <th>Tanggal</th><th>Tipe</th><th>Keterangan</th><th>Jumlah</th><th>Admin</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <p>Created By Arizal V.0.1 (Beta)</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
